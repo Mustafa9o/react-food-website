@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Order Delicious Food Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 8rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Categories */
+        .categories {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-image {
+            height: 150px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Featured Dishes */
+        .featured-dishes {
+            margin-bottom: 3rem;
+        }
+
+        .dish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .dish-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dish-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dish-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dish-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .dish-content {
+            padding: 1.5rem;
+        }
+
+        .dish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .dish-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .dish-rating {
+            color: var(--warning);
+        }
+
+        .dish-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .dish-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dish-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .add-to-cart {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #ff5252;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            margin-bottom: 3rem;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 0.5rem 1.5rem;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* About Section */
+        .about-section {
+            background: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 30px;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-container {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .cart-footer {
+            padding: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { BrowserRouter, Routes, Route, Link } = ReactRouterDOM;
+
+        // Sample data
+        const categories = [
+            { id: 1, name: 'Pizza', icon: 'pizza-slice', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 2, name: 'Burger', icon: 'hamburger', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 3, name: 'Sushi', icon: 'fish', image: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 4, name: 'Pasta', icon: 'utensils', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 5, name: 'Dessert', icon: 'ice-cream', image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 6, name: 'Drinks', icon: 'glass-cheers', image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' }
+        ];
+
+        const dishes = [
+            { id: 1, name: 'Margherita Pizza', price: 12.99, rating: 4.5, category: 'Pizza', description: 'Classic pizza with tomato sauce, mozzarella, and basil', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 2, name: 'Cheese Burger', price: 8.99, rating: 4.3, category: 'Burger', description: 'Juicy beef burger with cheese, lettuce, and special sauce', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 3, name: 'California Roll', price: 9.99, rating: 4.7, category: 'Sushi', description: 'Fresh sushi roll with crab, avocado, and cucumber', image: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 4, name: 'Spaghetti Carbonara', price: 14.99, rating: 4.6, category: 'Pasta', description: 'Creamy pasta with bacon, eggs, and parmesan cheese', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 5, name: 'Chocolate Cake', price: 6.99, rating: 4.8, category: 'Dessert', description: 'Rich chocolate cake with chocolate ganache', image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 6, name: 'Fresh Orange Juice', price: 3.99, rating: 4.4, category: 'Drinks', description: 'Freshly squeezed orange juice', image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 7, name: 'Pepperoni Pizza', price: 14.99, rating: 4.7, category: 'Pizza', description: 'Classic pizza with pepperoni and mozzarella cheese', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 8, name: 'BBQ Burger', price: 10.99, rating: 4.5, category: 'Burger', description: 'Grilled burger with BBQ sauce and onion rings', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' }
+        ];
+
+        // Navbar Component
+        function Navbar({ cartCount, onCartClick, onLoginClick }) {
+            return (
+                <header>
+                    <div className="container">
+                        <div className="header-content">
+                            <div className="logo">
+                                <i className="fas fa-utensils"></i>
+                                Foodie
+                            </div>
+                            <nav>
+                                <ul>
+                                    <li><Link to="/">Home</Link></li>
+                                    <li><Link to="/menu">Menu</Link></li>
+                                    <li><Link to="/about">About</Link></li>
+                                    <li><Link to="/contact">Contact</Link></li>
+                                </ul>
+                            </nav>
+                            <div className="nav-actions">
+                                <div className="cart-icon" onClick={onCartClick}>
+                                    <i className="fas fa-shopping-cart"></i>
+                                    {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+                                </div>
+                                <button className="btn btn-outline" onClick={onLoginClick}>Login</button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            );
+        }
+
+        // Hero Component
+        function Hero() {
+            return (
+                <section className="hero">
+                    <div className="container">
+                        <h1>Delicious Food Delivered to Your Door</h1>
+                        <p>Order your favorite meals from the best restaurants in town</p>
+                        <Link to="/menu" className="btn btn-primary">Order Now</Link>
+                    </div>
+                </section>
+            );
+        }
+
+        // Categories Component
+        function Categories() {
+            return (
+                <section className="categories">
+                    <div className="container">
+                        <h2 className="section-title">Popular Categories</h2>
+                        <div className="category-grid">
+                            {categories.map(category => (
+                                <div key={category.id} className="category-card">
+                                    <div className="category-image">
+                                        <img src={category.image} alt={category.name} />
+                                        <div className="category-overlay">
+                                            <i className={`fas fa-${category.icon}`}></i>
+                                            <h3>{category.name}</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Featured Dishes Component
+        function FeaturedDishes({ addToCart }) {
+            return (
+                <section className="featured-dishes">
+                    <div className="container">
+                        <h2 className="section-title">Featured Dishes</h2>
+                        <div className="dish-grid">
+                            {dishes.slice(0, 6).map(dish => (
+                                <div key={dish.id} className="dish-card">
+                                    <div className="dish-image">
+                                        <img src={dish.image} alt={dish.name} />
+                                        <span className="dish-badge">Popular</span>
+                                    </div>
+                                    <div className="dish-content">
+                                        <div className="dish-header">
+                                            <h3 className="dish-name">{dish.name}</h3>
+                                            <div className="dish-rating">
+                                                <i className="fas fa-star"></i> {dish.rating}
+                                            </div>
+                                        </div>
+                                        <p className="dish-description">{dish.description}</p>
+                                        <div className="dish-footer">
+                                            <span className="dish-price">${dish.price.toFixed(2)}</span>
+                                            <button className="add-to-cart" onClick={() => addToCart(dish)}>
+                                                <i className="fas fa-plus"></i> Add to Cart
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Menu Component
+        function Menu({ addToCart }) {
+            const [activeCategory, setActiveCategory] = useState('all');
+            const filteredDishes = activeCategory === 'all' 
+                ? dishes 
+                : dishes.filter(dish => dish.category === activeCategory);
+
+            return (
+                <section className="menu-section">
+                    <div className="container">
+                        <h2 className="section-title">Our Menu</h2>
+                        <div className="menu-tabs">
+                            <button 
+                                className={`menu-tab ${activeCategory === 'all' ? 'active' : ''}`}
+                                onClick={() => setActiveCategory('all')}
+                            >
+                                All
+                            </button>
+                            {categories.map(category => (
+                                <button
+                                    key={category.id}
+                                    className={`menu-tab ${activeCategory === category.name ? 'active' : ''}`}
+                                    onClick={() => setActiveCategory(category.name)}
+                                >
+                                    {category.name}
+                                </button>
+                            ))}
+                        </div>
+                        <div className="dish-grid">
+                            {filteredDishes.map(dish => (
+                                <div key={dish.id} className="dish-card">
+                                    <div className="dish-image">
+                                        <img src={dish.image} alt={dish.name} />
+                                        <span className="dish-badge">{dish.category}</span>
+                                    </div>
+                                    <div className="dish-content">
+                                        <div className="dish-header">
+                                            <h3 className="dish-name">{dish.name}</h3>
+                                            <div className="dish-rating">
+                                                <i className="fas fa-star"></i> {dish.rating}
+                                            </div>
+                                        </div>
+                                        <p className="dish-description">{dish.description}</p>
+                                        <div className="dish-footer">
+                                            <span className="dish-price">${dish.price.toFixed(2)}</span>
+                                            <button className="add-to-cart" onClick={() => addToCart(dish)}>
+                                                <i className="fas fa-plus"></i> Add to Cart
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // About Component
+        function About() {
+            return (
+                <section className="about-section">
+                    <div className="container">
+                        <div className="about-content">
+                            <div className="about-text">
+                                <h2>About Foodie</h2>
+                                <p>Welcome to Foodie, your ultimate destination for delicious food delivered straight to your door. We partner with the best restaurants in town to bring you a wide variety of cuisines and dishes.</p>
+                                <p>Our mission is to make food ordering convenient, fast, and enjoyable. Whether you're craving pizza, sushi, burgers, or something exotic, we've got you covered.</p>
+                                <div className="about-features">
+                                    <div className="feature">
+                                        <i className="fas fa-truck"></i>
+                                        <span>Fast Delivery</span>
+                                    </div>
+                                    <div className="feature">
+                                        <i className="fas fa-utensils"></i>
+                                        <span>Best Quality</span>
+                                    </div>
+                                    <div className="feature">
+                                        <i className="fas fa-headset"></i>
+                                        <span>24/7 Support</span>
+                                    </div>
+                                    <div className="feature">
+                                        <i className="fas fa-shield-alt"></i>
+                                        <span>Secure Payment</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="about-image">
+                                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="About Foodie" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Contact Component
+        function Contact() {
+            const [formData, setFormData] = useState({
+                name: '',
+                email: '',
+                subject: '',
+                message: ''
+            });
+
+            const handleChange = (e) => {
+                setFormData({
+                    ...formData,
+                    [e.target.name]: e.target.value
+                });
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                setFormData({
+                    name: '',
+                    email: '',
+                    subject: '',
+                    message: ''
+                });
+            };
+
+            return (
+                <section className="contact-section">
+                    <div className="container">
+                        <h2 className="section-title">Contact Us</h2>
+                        <div className="contact-content">
+                            <div className="contact-info">
+                                <h3>Get in Touch</h3>
+                                <p>We'd love to hear from you. Here's how you can reach us...</p>
+                                <div className="contact-item">
+                                    <i className="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <strong>Address:</strong>
+                                        <p>123 Food Street, Culinary City, CC 12345</p>
+                                    </div>
+                                </div>
+                                <div className="contact-item">
+                                    <i className="fas fa-phone"></i>
+                                    <div>
+                                        <strong>Phone:</strong>
+                                        <p>(555) 123-4567</p>
+                                    </div>
+                                </div>
+                                <div className="contact-item">
+                                    <i className="fas fa-envelope"></i>
+                                    <div>
+                                        <strong>Email:</strong>
+                                        <p>info@foodie.com</p>
+                                    </div>
+                                </div>
+                                <div className="contact-item">
+                                    <i className="fas fa-clock"></i>
+                                    <div>
+                                        <strong>Hours:</strong>
+                                        <p>Monday - Friday: 9am - 10pm</p>
+                                        <p>Saturday - Sunday: 10am - 11pm</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="contact-form">
+                                <h3>Send us a message</h3>
+                                <form onSubmit={handleSubmit}>
+                                    <div className="form-group">
+                                        <label>Name</label>
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            className="form-control"
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Email</label>
+                                        <input
+                                            type="email"
+                                            name="email"
+                                            className="form-control"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Subject</label>
+                                        <input
+                                            type="text"
+                                            name="subject"
+                                            className="form-control"
+                                            value={formData.subject}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Message</label>
+                                        <textarea
+                                            name="message"
+                                            className="form-control"
+                                            value={formData.message}
+                                            onChange={handleChange}
+                                            required
+                                        ></textarea>
+                                    </div>
+                                    <button type="submit" className="btn btn-primary btn-block">Send Message</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Footer Component
+        function Footer() {
+            return (
+                <footer>
+                    <div className="container">
+                        <div className="footer-content">
+                            <div className="footer-column">
+                                <h3>Foodie</h3>
+                                <p>Your favorite food delivery service</p>
+                                <div className="social-links">
+                                    <a href="#"><i className="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i className="fab fa-twitter"></i></a>
+                                    <a href="#"><i className="fab fa-instagram"></i></a>
+                                    <a href="#"><i className="fab fa-youtube"></i></a>
+                                </div>
+                            </div>
+                            <div className="footer-column">
+                                <h3>Quick Links</h3>
+                                <ul>
+                                    <li><Link to="/">Home</Link></li>
+                                    <li><Link to="/menu">Menu</Link></li>
+                                    <li><Link to="/about">About</Link></li>
+                                    <li><Link to="/contact">Contact</Link></li>
+                                </ul>
+                            </div>
+                            <div className="footer-column">
+                                <h3>Categories</h3>
+                                <ul>
+                                    <li><a href="#">Pizza</a></li>
+                                    <li><a href="#">Burger</a></li>
+                                    <li><a href="#">Sushi</a></li>
+                                    <li><a href="#">Pasta</a></li>
+                                    <li><a href="#">Dessert</a></li>
+                                    <li><a href="#">Drinks</a></li>
+                                </ul>
+                            </div>
+                            <div className="footer-column">
+                                <h3>Newsletter</h3>
+                                <p>Subscribe to get special offers and updates</p>
+                                <form>
+                                    <input type="email" placeholder="Your email" className="form-control" />
+                                    <button className="btn btn-primary" style={{marginTop: '10px'}}>Subscribe</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div className="copyright">
+                            <p>&copy; 2023 Foodie. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+            );
+        }
+
+        // Cart Sidebar Component
+        function CartSidebar({ isOpen, onClose, cartItems, updateQuantity, removeFromCart, total }) {
+            return (
+                <div className={`cart-sidebar ${isOpen ? 'active' : ''}`}>
+                    <div className="cart-header">
+                        <h3>Your Cart</h3>
+                        <button className="cart-close" onClick={onClose}>
+                            <i className="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div className="cart-items">
+                        {cartItems.length === 0 ? (
+                            <p style={{textAlign: 'center', padding: '2rem 0'}}>Your cart is empty</p>
+                        ) : (
+                            cartItems.map(item => (
+                                <div key={item.id} className="cart-item">
+                                    <div className="cart-item-image">
+                                        <img src={item.image} alt={item.name} />
+                                    </div>
+                                    <div className="cart-item-details">
+                                        <div className="cart-item-name">{item.name}</div>
+                                        <div className="cart-item-price
